@@ -36,18 +36,13 @@ LABEL org.opencontainers.image.title="Gitea" \
       io.daemonless.upstream-jq="${UPSTREAM_JQ}" \
       io.daemonless.healthcheck-url="${HEALTHCHECK_ENDPOINT}"
 
-# Update to latest patch level
-RUN pkg update -r FreeBSD-base && \
+# Update base packages and install run dependencies
+RUN pkg-slim enable && \
+    pkg update && \
     pkg upgrade -y -r FreeBSD-base && \
+    pkg install -y ${PACKAGES} && \
     pkg clean -ay && \
-    rm -rf /var/cache/pkg/* /var/db/pkg/repos/*
-
-# Install run dependencies
-RUN pkg update && \
-    pkg install -y \
-    ${PACKAGES} && \
-    pkg clean -ay && \
-    rm -rf /var/cache/pkg/* /var/db/pkg/repos/*
+    rm -rf /var/cache/pkg/* /var/db/pkg/repos/* /var/db/pkg/repo-*.sqlite
 
 # Create required directories
 RUN mkdir -m 0755 -p /app /config/bin /config/data /config/custom/conf /config/repos /config/log /config/lfs /config/tmp && \
