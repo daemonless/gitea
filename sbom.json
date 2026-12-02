@@ -1,11 +1,11 @@
 {
-  "generated": "2026-11-25T13:46:27Z",
+  "generated": "2026-12-02T11:28:06Z",
   "image": "gitea",
   "tags": {
     "latest": {
       "app_version": "28.4.0",
       "arch": "amd64",
-      "generated": "2026-11-25T13:45:19Z",
+      "generated": "2026-12-02T11:25:49Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -273,7 +273,7 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.132"
+            "version": "3.134"
           },
           {
             "licenses": [
@@ -281,6 +281,13 @@
             ],
             "name": "curl",
             "version": "8.23.0"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "dsu",
+            "version": "0.1.1"
           },
           {
             "licenses": [
@@ -490,6 +497,13 @@
             ],
             "name": "pkg",
             "version": "2.9.2"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "pkg-slim",
+            "version": "0.1.3"
           },
           {
             "licenses": [
@@ -1714,13 +1728,7 @@
         "java": [],
         "node": [],
         "php": [],
-        "python": [
-          {
-            "name": "example",
-            "purl": "",
-            "version": "21.12"
-          }
-        ],
+        "python": [],
         "ruby": [],
         "rust": [
           {
@@ -1778,21 +1786,21 @@
       "source": "upstream",
       "summary": {
         "dotnet": 0,
-        "freebsd": 70,
+        "freebsd": 72,
         "go": 239,
         "java": 0,
         "node": 0,
         "php": 0,
-        "python": 1,
+        "python": 0,
         "ruby": 0,
         "rust": 10,
-        "total": 320
+        "total": 321
       }
     },
     "pkg": {
-      "app_version": "28.3.0_1",
+      "app_version": "28.4.0",
       "arch": "amd64",
-      "generated": "2026-11-24T00:19:12Z",
+      "generated": "2026-12-02T11:25:52Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -2060,7 +2068,7 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.132"
+            "version": "3.134"
           },
           {
             "licenses": [
@@ -2071,10 +2079,17 @@
           },
           {
             "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "dsu",
+            "version": "0.1.1"
+          },
+          {
+            "licenses": [
               "MIT"
             ],
             "name": "expat",
-            "version": "2.9.0"
+            "version": "2.10.0"
           },
           {
             "licenses": [
@@ -2103,7 +2118,7 @@
               "MIT"
             ],
             "name": "gitea",
-            "version": "28.3.0_1"
+            "version": "28.4.0"
           },
           {
             "licenses": [
@@ -2287,6 +2302,13 @@
           },
           {
             "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "pkg-slim",
+            "version": "0.1.3"
+          },
+          {
+            "licenses": [
               "PSFL"
             ],
             "name": "python312",
@@ -2352,12 +2374,12 @@
           {
             "name": "gitea.com/lunny/levelqueue",
             "purl": "",
-            "version": "v0.4.2-0.20230414023320-3c0159fe0fe4"
+            "version": "v0.5.1"
           },
           {
             "name": "gitea.dev",
             "purl": "",
-            "version": "28.3.0"
+            "version": "28.4.0"
           },
           {
             "name": "gitea.dev/actionslib",
@@ -2422,7 +2444,7 @@
           {
             "name": "github.com/andybalholm/brotli",
             "purl": "",
-            "version": "v1.2.1"
+            "version": "v1.2.7"
           },
           {
             "name": "github.com/aymerick/douceur",
@@ -3518,13 +3540,7 @@
         "java": [],
         "node": [],
         "php": [],
-        "python": [
-          {
-            "name": "example",
-            "purl": "",
-            "version": "21.12"
-          }
-        ],
+        "python": [],
         "ruby": [],
         "rust": [
           {
@@ -3582,21 +3598,21 @@
       "source": "pkg",
       "summary": {
         "dotnet": 0,
-        "freebsd": 71,
+        "freebsd": 73,
         "go": 241,
         "java": 0,
         "node": 0,
         "php": 0,
-        "python": 1,
+        "python": 0,
         "ruby": 0,
         "rust": 10,
-        "total": 323
+        "total": 324
       }
     },
     "pkg-latest": {
-      "app_version": "28.3.0_1",
+      "app_version": "28.4.0_1",
       "arch": "amd64",
-      "generated": "2026-11-24T00:19:04Z",
+      "generated": "2026-12-02T11:27:19Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -3850,35 +3866,42 @@
               "GPLv3+"
             ],
             "name": "bash",
-            "version": "5.3.20"
+            "version": "5.3.20_1"
           },
           {
             "licenses": [
               "MIT"
             ],
             "name": "brotli",
-            "version": "1.2.1,1"
+            "version": "1.2.1_2,1"
           },
           {
             "licenses": [
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.132"
+            "version": "3.134"
           },
           {
             "licenses": [
               "MIT"
             ],
             "name": "curl",
-            "version": "8.23.0"
+            "version": "8.23.0_1"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "dsu",
+            "version": "0.1.1"
           },
           {
             "licenses": [
               "MIT"
             ],
             "name": "expat",
-            "version": "2.10.0"
+            "version": "2.11.0_1"
           },
           {
             "licenses": [
@@ -3886,28 +3909,28 @@
               "LGPL21+"
             ],
             "name": "gettext-runtime",
-            "version": "1.0_1"
+            "version": "1.0_2"
           },
           {
             "licenses": [
               "GPLv2"
             ],
             "name": "git",
-            "version": "2.56.1"
+            "version": "2.56.1_1"
           },
           {
             "licenses": [
               "MIT"
             ],
             "name": "git-lfs",
-            "version": "3.8.1_1"
+            "version": "3.8.1_2"
           },
           {
             "licenses": [
               "MIT"
             ],
             "name": "gitea",
-            "version": "28.3.0_1"
+            "version": "28.4.0_1"
           },
           {
             "licenses": [
@@ -3928,7 +3951,7 @@
               "MIT"
             ],
             "name": "libffi",
-            "version": "3.8.0"
+            "version": "3.8.2"
           },
           {
             "licenses": [
@@ -3943,14 +3966,14 @@
               "GPLv2"
             ],
             "name": "liblz4",
-            "version": "1.11.1,1"
+            "version": "1.11.1_1,1"
           },
           {
             "licenses": [
               "MIT"
             ],
             "name": "libnghttp2",
-            "version": "1.71.0"
+            "version": "1.71.0_1"
           },
           {
             "licenses": [
@@ -3964,7 +3987,7 @@
               "BSD3CLAUSE"
             ],
             "name": "libssh2",
-            "version": "1.11.1_1,3"
+            "version": "1.11.1_2,3"
           },
           {
             "licenses": [
@@ -3973,7 +3996,7 @@
               "LGPL3+"
             ],
             "name": "libunistring",
-            "version": "1.4.2"
+            "version": "1.4.2_1"
           },
           {
             "licenses": [
@@ -4072,36 +4095,43 @@
               "BSD3CLAUSE"
             ],
             "name": "pcre2",
-            "version": "10.49"
+            "version": "10.49_1"
           },
           {
             "licenses": [
-              "ART10",
-              "GPLv1+"
+              "Artistic-dist",
+              "GPL-1.0-only"
             ],
             "name": "perl5",
-            "version": "5.42.3"
+            "version": "5.42.3_1"
           },
           {
             "licenses": [
               "BSD2CLAUSE"
             ],
             "name": "pkg",
-            "version": "2.9.2"
+            "version": "2.9.4"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "pkg-slim",
+            "version": "0.1.3"
           },
           {
             "licenses": [
               "PSFL"
             ],
             "name": "python312",
-            "version": "3.12.16"
+            "version": "3.12.16_1"
           },
           {
             "licenses": [
               "GPLv3"
             ],
             "name": "readline",
-            "version": "8.3.6"
+            "version": "8.3.6_1"
           },
           {
             "licenses": [
@@ -4109,7 +4139,7 @@
               "BSD3CLAUSE"
             ],
             "name": "zstd",
-            "version": "1.5.7_2"
+            "version": "1.5.7_3"
           }
         ],
         "go": [
@@ -4156,12 +4186,12 @@
           {
             "name": "gitea.com/lunny/levelqueue",
             "purl": "",
-            "version": "v0.4.2-0.20230414023320-3c0159fe0fe4"
+            "version": "v0.5.1"
           },
           {
             "name": "gitea.dev",
             "purl": "",
-            "version": "28.3.0"
+            "version": "28.4.0"
           },
           {
             "name": "gitea.dev/actionslib",
@@ -4226,7 +4256,7 @@
           {
             "name": "github.com/andybalholm/brotli",
             "purl": "",
-            "version": "v1.2.1"
+            "version": "v1.2.7"
           },
           {
             "name": "github.com/aymerick/douceur",
@@ -5327,13 +5357,7 @@
         "java": [],
         "node": [],
         "php": [],
-        "python": [
-          {
-            "name": "example",
-            "purl": "",
-            "version": "21.12"
-          }
-        ],
+        "python": [],
         "ruby": [],
         "rust": [
           {
@@ -5391,15 +5415,15 @@
       "source": "pkg",
       "summary": {
         "dotnet": 0,
-        "freebsd": 71,
+        "freebsd": 73,
         "go": 242,
         "java": 0,
         "node": 0,
         "php": 0,
-        "python": 1,
+        "python": 0,
         "ruby": 0,
         "rust": 10,
-        "total": 324
+        "total": 325
       }
     }
   }

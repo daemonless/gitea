@@ -18,14 +18,31 @@ Lightweight self-hosted Git service — a community managed fork of Gogs written
 | **Source** | [https://github.com/go-gitea/gitea](https://github.com/go-gitea/gitea) |
 | **Website** | [https://about.gitea.com/](https://about.gitea.com/) |
 
-## Version Tags
-| Tag | Description | Best For |
-| :--- | :--- | :--- |
-| `latest` | **Upstream Binary**. Built from official release. | Most users — recommended. |
-| `pkg` | **FreeBSD Quarterly**. Uses stable, tested packages. | Production stability. |
-| `pkg-latest` | **FreeBSD Latest**. Rolling package updates. | Staying current. |
+## First run
+If no configuration file exists when the container starts, it will generate an initial default
+config file at `/config/custom/conf/app.ini`.
+You can make configuration changes in this file later (e.g. SMTP configuration) and they will be
+preserved across container restarts.
+
+## SSH Setup
+If you modify the port mapping from the default `2222:22` you need to update the 2 environment variables
+described below accordingly.
+
+### `SSH_LISTEN_PORT` env var
+This variable indicates on which port Gitea's ssh server listens inside the container.
+If your port mapping for ssh is `2222:22`, this variable should be set to `22`.
+This variable is used on every container start to modify the Gitea configuration.
+
+### `SSH_PORT` env var
+This variable tells Gitea on which port the ssh server is reachable from the outside and is
+used when constructing the `ssh` URLs shown in Gitea's web UI.
+If your port mapping for ssh is `2222:22`, this variable should be set to `2222`.
+This variable is used only during the first container startup to create the initial configuration file for Gitea.
+If you want to modify the `SSH_PORT` later, you need to change the configuration in the `[server]`
+section of `/config/custom/conf/app.ini`.
 
 ## Prerequisites
+
 Before deploying, ensure your host environment is ready. See the [Quick Start Guide](https://daemonless.io/guides/quick-start) for host setup instructions.
 
 ## Deployment
@@ -568,6 +585,14 @@ OPTION from=ghcr.io/daemonless/gitea:${tag}
 ```
 
 Save the files above, then run `appjail-director up`.
+
+### Fjord
+
+Install and manage **Gitea** on FreeBSD with [fjord](https://fjord.daemonless.io):
+
+```bash
+fjord install gitea
+```
 Open `http://<server>:3000` from another machine (the server's own browser can't use a published port).
 
 ## Parameters
@@ -600,29 +625,12 @@ Open `http://<server>:3000` from another machine (the server's own browser can't
 | `3000` | TCP | Web UI |
 | `22` | TCP | SSH port |
 
-## First run
-If no configuration file exists when the container starts, it will generate an initial default
-config file at `/config/custom/conf/app.ini`.
-You can make configuration changes in this file later (e.g. SMTP configuration) and they will be
-preserved across container restarts.
-
-## SSH Setup
-If you modify the port mapping from the default `2222:22` you need to update the 2 environment variables
-described below accordingly.
-
-### `SSH_LISTEN_PORT` env var
-This variable indicates on which port Gitea's ssh server listens inside the container.
-If your port mapping for ssh is `2222:22`, this variable should be set to `22`.
-This variable is used on every container start to modify the Gitea configuration.
-
-### `SSH_PORT` env var
-This variable tells Gitea on which port the ssh server is reachable from the outside and is
-used when constructing the `ssh` URLs shown in Gitea's web UI.
-If your port mapping for ssh is `2222:22`, this variable should be set to `2222`.
-This variable is used only during the first container startup to create the initial configuration file for Gitea.
-If you want to modify the `SSH_PORT` later, you need to change the configuration in the `[server]`
-section of `/config/custom/conf/app.ini`.
-
+## Version Tags
+| Tag | Description | Best For |
+| :--- | :--- | :--- |
+| `latest` | **Upstream Binary**. Built from official release. | Most users — recommended. |
+| `pkg` | **FreeBSD Quarterly**. Uses stable, tested packages. | Production stability. |
+| `pkg-latest` | **FreeBSD Latest**. Rolling package updates. | Staying current. |
 
 **Architectures:** amd64
 **User:** `bsd` (UID/GID via PUID/PGID, defaults to 1000:1000)
