@@ -40,10 +40,11 @@ LABEL org.opencontainers.image.title="{{ title }}" \
       io.daemonless.packages="${PACKAGES}"
 
 # Install Gitea from FreeBSD packages (pkg handles all dependencies)
-RUN pkg update && \
+RUN pkg-slim enable && \
+    pkg update && \
     pkg install -y ${PACKAGES} && \
     pkg clean -ay && \
-    rm -rf /var/cache/pkg/* /var/db/pkg/repos/*
+    rm -rf /var/cache/pkg/* /var/db/pkg/repos/* /var/db/pkg/repo-*.sqlite
 
 # Create version info
 RUN GITEA_VERSION=$(pkg info gitea | sed -n 's/.*Version.*: *//p') && \
