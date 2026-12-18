@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-16T21:56:00Z",
+  "generated": "2026-12-18T15:34:04Z",
   "image": "gitea",
   "tags": {
     "latest": {
-      "app_version": "28.4.0",
+      "app_version": "28.5.0",
       "arch": "amd64",
-      "generated": "2026-12-16T21:55:07Z",
+      "generated": "2026-12-18T15:32:55Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -577,7 +577,7 @@
           {
             "name": "gitea.dev",
             "purl": "",
-            "version": "28.4.0"
+            "version": "28.5.0"
           },
           {
             "name": "gitea.dev/actionslib",
@@ -653,11 +653,6 @@
             "name": "github.com/bits-and-blooms/bitset",
             "purl": "",
             "version": "v1.24.5"
-          },
-          {
-            "name": "github.com/blakesmith/ar",
-            "purl": "",
-            "version": "v0.0.0-20190502131153-809d4375e1fb"
           },
           {
             "name": "github.com/blevesearch/bleve/v2",
@@ -1787,14 +1782,14 @@
       "summary": {
         "dotnet": 0,
         "freebsd": 72,
-        "go": 239,
+        "go": 238,
         "java": 0,
         "node": 0,
         "php": 0,
         "python": 0,
         "ruby": 0,
         "rust": 10,
-        "total": 321
+        "total": 320
       }
     },
     "pkg": {
