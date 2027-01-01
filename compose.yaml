@@ -3,7 +3,7 @@ name: gitea
 x-daemonless:
   title: "Gitea"
   icon: ":simple-gitea:"
-  category: "Infrastructure"
+  category: "DevOps"
   description: "Lightweight self-hosted Git service — a community managed fork of Gogs written in Go."
   upstream_url: "https://github.com/go-gitea/gitea"
   web_url: "https://about.gitea.com/"
